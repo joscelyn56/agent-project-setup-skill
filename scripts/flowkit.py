@@ -408,7 +408,8 @@ def write_index(flows_dir, specs_dir=None):
     L = ["# %s — System Flows" % project, "",
          "Narrative, end-to-end walkthroughs traced from source with `file:line` references. Each folder holds the",
          "same trio with one shared name — `.md` (readable reference), `.html` (styled, self-contained, prints to PDF,",
-         "follows light/dark) and `.excalidraw` (editable diagram, opens at excalidraw.com).", "",
+         "follows light/dark) and `.excalidraw` (editable diagram, opens at excalidraw.com). The `.md` holds all the",
+         "content: read that one; the other two are renderings of it.", "",
          "| # | Flow | Folder | What it covers |", "|---|---|---|---|"]
     for name, s in specs:
         L.append("| %s | **%s** | [`%s/`](%s/%s.md) | %s |" % (s["num"], s["title"], name, name, s["slug"],

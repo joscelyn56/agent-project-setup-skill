@@ -12,9 +12,17 @@ Keep all content in AGENTS.md, so there is one copy to maintain. Add the same ki
 when the project already uses it and that agent can't be configured to read AGENTS.md (e.g. a `GEMINI.md` holding
 `@AGENTS.md`). Never duplicate the content into several files.
 
-AGENTS.md is loaded into every session, so it must be **lean, operational and true**. It is the index of rules and
-locations; detail lives in `docs/`, history in `CHANGES.md`. Aim for roughly 120–250 lines; large systems may need
-more, but push catalogue-style detail (every route, every table column) into docs/.
+AGENTS.md is loaded into every session and resent with every turn, so it must be **lean, operational and true**.
+It is the index of rules and locations; detail lives in `docs/`, history in `CHANGES.md`.
+
+**Budget: about 150 lines and 2,000 tokens** (check with `scripts/context_report.py`). Every line here is paid on
+every turn of every session, while a line in docs/ is paid only when an agent needs it. So: catalogue-style detail
+(every route, every table column, every env var default) goes to docs/ with a one-line pointer here; prefer a rule
+plus a link over a paragraph; cut anything an agent can learn from one grep.
+
+**Nested AGENTS.md** — in a monorepo or a repo with large, separate areas (`api/`, `web/`, `infra/`), give each
+area a short AGENTS.md of its own (structure, constraints, build commands for that area). Agents load it only when
+working inside that folder, and the root file keeps only what applies everywhere plus a list of the nested files.
 
 ## Layout
 
@@ -23,6 +31,13 @@ more, but push catalogue-style detail (every route, every table column) into doc
 
 <2–3 sentences: what the system is and does.> This file is the lean operational reference — keep it current
 (see the checklist at the end). Change history lives in `CHANGES.md`; detailed reference docs live in `docs/`.
+
+## Where to look
+| Task | Read first |
+|---|---|
+| <common task, e.g. add an endpoint> | <the 1–3 files or docs that answer it, e.g. `routes.go`, `handlers/`, `docs/api.md`> |
+<6–12 rows covering the changes this project actually gets. This map is what saves agents from exploring: keep it
+current, and point at docs/ rather than repeating them.>
 
 ## Project Structure
 - Language/framework/version; entry point(s)
@@ -49,6 +64,16 @@ plus the reason when the reason isn't obvious.
 ## Build Verification
 - Build, vet/lint, format check, tests (with race detector where relevant), integration-test prerequisites
   (databases, services, env) and how to tell a skipped run from a passing one.
+- Give the **quiet form** of each command, the one that prints little on success and only failures otherwise
+  (e.g. `go test ./... 2>&1 | grep -v '^ok'`, `pytest -q --no-header -rfE`, `npm test --silent`, `cargo test -q`,
+  `make -s`). Test runs for a single package or file where the tool allows it.
+
+## Context rules
+- Read files by line range and search (grep/ripgrep) before opening whole files; use "Where to look" first.
+- `docs/flows/`: read the `.md` of a flow. Never read its `.html` or `.excalidraw` (generated, large).
+- `CHANGES.md`: read only the top entry unless asked for history.
+- Don't paste full command output back; summarise it and quote only the failing lines.
+- One task per session; start a new session for unrelated work. Save decisions to memory instead of re-explaining.
 
 ## Necessary Actions — MANDATORY CHECKLIST (after every fix, feature or refactor)
 <see below>
@@ -79,4 +104,21 @@ End AGENTS.md with this list, keeping only items that apply and naming the proje
 11. **Commits** — only when explicitly asked for that commit; plain descriptive messages, no phase/plan labels,
     no `Co-Authored-By` or other AI-attribution trailers.
 
+12. **Keep the context lean** — AGENTS.md stays within budget (move detail to docs/), "Where to look" covers any
+    new area, and CHANGES.md is archived when it passes ~300 lines (see `docs/changes/`).
+
 Add a project's README, DEMO, infra or role-map documents to the list only when the project has them.
+
+## Agent ignore files
+
+Where the project already uses an agent with its own ignore file (`.cursorignore`, `.aiexclude` for Gemini/Android
+Studio, `.aiderignore`, …), add the generated flow renderings and other large generated files (lockfiles, build
+output, fixtures, vendored code) to it:
+
+```
+docs/flows/*/*.html
+docs/flows/*/*.excalidraw
+```
+
+Don't create ignore files for agents the project doesn't use. These files only stop agents reading; they never
+change what an agent may do, so they are not permission settings.

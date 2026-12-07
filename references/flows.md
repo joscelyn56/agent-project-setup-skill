@@ -27,6 +27,10 @@ Commands (`SKILL_DIR` is the skill's folder):
 - `python3 SKILL_DIR/scripts/flowkit.py --extract docs/flows/NN-slug > SCRATCH/NN-slug.json` — get the spec back.
 - `python3 SKILL_DIR/scripts/flowkit.py --index docs/flows` — rewrite `docs/flows/README.md` from the embedded specs.
 
+Agents should read only a flow's `.md`: the `.html` carries the full stylesheet and the `.excalidraw` carries the
+diagram plus the embedded spec, so either can cost several thousand tokens. The AGENTS.md "Context rules" say so,
+and the generated `docs/flows/README.md` repeats it. Extract a spec only when changing the flow.
+
 Generated files are never edited by hand. To change a flow: extract its spec to a scratch file outside the repo,
 edit it, generate into the same folder, re-run `--index`, and delete the scratch file. Write new specs in a
 scratch location too, never in the repo.

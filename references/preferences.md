@@ -19,7 +19,8 @@ Use the first of these that the current agent has:
 3. **Neither** (e.g. preferences live only in an app's settings screen, as with Cursor's User Rules) — give the
    user the text of the preferences, ready to paste, and say where it goes.
 
-If a preference with the same name or meaning is already saved, leave it.
+If a preference with the same name or meaning is already saved, leave it. Memory indexes are loaded every
+session: keep each index line to one short sentence and the full text in the entry itself.
 
 ## The preferences
 

@@ -9,6 +9,9 @@ agent or model that can read files and run Python:
 - **docs/** — reference docs (architecture, API, auth, data model, deployment, …)
 - **docs/flows/** — System Flows: end-to-end walkthroughs, each as `.md` + styled `.html` + `.excalidraw` diagram
 - **Preferences** — standing working preferences saved in the agent's own memory
+- **Context management** — keeps what every session loads small and stops agents over-reading, to cut token use:
+  a token budget for AGENTS.md, a "Where to look" map, quiet test commands, context rules, nested AGENTS.md for
+  large repos, changelog archiving, and agent ignore files for large generated files
 
 Nothing about the skill is committed to the projects it sets up. Each flow's source spec is embedded in its
 `.excalidraw` file, so any agent that can see the repository — local, in the cloud or on another machine — can
@@ -51,5 +54,16 @@ Then ask the agent to "set up this project" (in Claude Code you can also type `/
 | `scripts/flowkit.py` | Builds a flow's `.md`, `.html` and `.excalidraw` from a JSON spec (`--example`, `--extract`, `--index`) |
 | `scripts/flow.css` | Styling for the generated `.html` |
 | `scripts/excalidraw_to_svg.py` | Renders a diagram to SVG for a quick visual check |
+| `scripts/context_report.py` | Estimates the tokens a project costs every session and flags what is over budget |
+
+## Measuring token use
+
+```bash
+python3 scripts/context_report.py /path/to/repo --skills ~/.claude/skills
+```
+
+It lists what every session loads (instructions files with imports resolved, memory indexes, skill descriptions),
+nested AGENTS.md files, CHANGES.md and the largest tracked files, then warns about anything over budget. Counts are
+estimates (characters / 4), meant for comparing before and after.
 
 Requires Python 3 (standard library only).
