@@ -111,7 +111,7 @@ Add a project's README, DEMO, infra or role-map documents to the list only when 
 
 ## Agent ignore files
 
-Where the project already uses an agent with its own ignore file (`.cursorignore`, `.aiexclude` for Gemini/Android
+Where the project already uses an agent with its own ignore file (`.cursorignore`, `.aiignore` for JetBrains Junie/AI Assistant, `.aiexclude` for Gemini/Android
 Studio, `.aiderignore`, …), add the generated flow renderings and other large generated files (lockfiles, build
 output, fixtures, vendored code) to it:
 

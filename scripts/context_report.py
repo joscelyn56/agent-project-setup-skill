@@ -24,7 +24,7 @@ import re
 import subprocess
 
 ROOT_FILES = ["AGENTS.md", "CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md", ".windsurfrules"]
-IGNORE_FILES = [".cursorignore", ".aiexclude", ".geminiignore", ".aiderignore"]
+IGNORE_FILES = [".cursorignore", ".aiignore", ".aiexclude", ".geminiignore", ".aiderignore"]
 GENERATED = re.compile(r"^docs/flows/[^/]+/[^/]+\.(html|excalidraw)$")
 IMPORT = re.compile(r"(?:^|\s)@([\w./~-]+\.md)\b")
 CHANGES_LINES = 300
