@@ -1,6 +1,6 @@
 # project-setup
 
-![Bar chart of tokens loaded at the start of each session in one project: 32,834 before, with a 404-line CLAUDE.md, and 4,906 after, with a short AGENTS.md and details moved to docs](assets/token-savings.png)
+![Example flow diagram made by the skill, showing an online checkout from placing an order to the receipt, with code references such as orders.go:42. Below it, what the skill creates: AGENTS.md, docs/flows/, docs/ and CHANGES.md](assets/project-map.png)
 
 An agent skill that sets up, audits or refreshes a repository's agent project setup. It works with any coding
 agent or model that can read files and run Python:
@@ -58,6 +58,7 @@ Then ask the agent to "set up this project" (in Claude Code you can also type `/
 | `scripts/flow.css` | Styling for the generated `.html` |
 | `scripts/excalidraw_to_svg.py` | Renders a diagram to SVG for a quick visual check |
 | `scripts/context_report.py` | Estimates the tokens a project costs every session and flags what is over budget |
+| `scripts/savings_report.py` | Compares the instructions files before and after, with optional real measurements |
 
 ## Measuring token use
 
@@ -68,6 +69,24 @@ python3 scripts/context_report.py /path/to/repo --skills ~/.claude/skills
 It lists what every session loads (instructions files with imports resolved, memory indexes, skill descriptions),
 nested AGENTS.md files, CHANGES.md and the largest tracked files, then warns about anything over budget. Counts are
 estimates (characters / 4), meant for comparing before and after.
+
+## Checking the savings yourself
+
+![Bar chart of the tokens one project's instructions and memory add to every session: 32,834 before, with a 404-line CLAUDE.md, and 4,906 after, with a short AGENTS.md and details moved to docs. Excludes the agent's own prompt and tools](assets/token-savings.png)
+
+```bash
+python3 scripts/savings_report.py /path/to/repo
+```
+
+It compares the instructions files from just before AGENTS.md was added with the ones you have now, and prints a
+Markdown report (`--out FILE` saves it). Two options add real token counts, both for Claude Code:
+
+- `--live` sends the same one-line request with the old files, the new files and no files, and reports the token counts
+  the model's API returns. It makes three small requests on your account.
+- `--sessions ~/.claude/projects/<project>` summarises what your past sessions used. It reads only the token counts.
+
+The saving applies to the instructions files. An agent's own system prompt, tools and your conversation use tokens too,
+so the saving is a smaller share of the whole session.
 
 Requires Python 3 (standard library only).
 

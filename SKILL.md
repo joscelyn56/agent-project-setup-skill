@@ -77,8 +77,8 @@ Read each reference file when you reach that step, not all up front.
      before you change anything as well, so you can report the before and after numbers.
 
 8. **Report.** Summarise what was created/changed, give the context report's per-session total (before → after on
-   a refresh), list the discrepancies found in the code, and stop. Do not commit unless the user asks
-   for that commit.
+   a refresh; `python3 SKILL_DIR/scripts/savings_report.py .` prints the comparison), list the discrepancies found
+   in the code, and stop. Do not commit unless the user asks for that commit.
 
 ## Things this skill does not do
 
