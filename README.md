@@ -1,5 +1,7 @@
 # project-setup
 
+![Bar chart of tokens loaded at the start of each session in one project: 32,834 before, with a 404-line CLAUDE.md, and 4,906 after, with a short AGENTS.md and details moved to docs](assets/token-savings.png)
+
 An agent skill that sets up, audits or refreshes a repository's agent project setup. It works with any coding
 agent or model that can read files and run Python:
 
