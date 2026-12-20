@@ -35,12 +35,9 @@ Generated files are never edited by hand. To change a flow: extract its spec to 
 edit it, generate into the same folder, re-run `--index`, and delete the scratch file. Write new specs in a
 scratch location too, never in the repo.
 
-**Older flows without an embedded spec:**
-- If the spec files still exist from the earlier setup (`~/.claude/projects/<project path with every "/" replaced
-  by "-">/flow-specs/NN-slug.json`), regenerate each flow from them; that embeds the spec. Then tell the user the
-  old folder is no longer needed (don't delete it yourself).
-- Otherwise rebuild the spec from the flow's `.md` (text) and `.excalidraw` (nodes = rectangles with their bound
-  text and stroke colour → kind; edges = arrows' start/end bindings) and regenerate, rather than hand-editing.
+**Flows without an embedded spec** (for example, the diagram's title was deleted in an editor): rebuild the spec
+from the flow's `.md` (text) and `.excalidraw` (nodes = rectangles with their bound text and stroke colour → kind;
+edges = arrows' start/end bindings) and regenerate, rather than hand-editing.
 
 ## Choosing flows
 

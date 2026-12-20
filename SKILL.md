@@ -5,8 +5,8 @@ description: Set up or refresh a repo's agent docs — lean AGENTS.md (+ CLAUDE.
 
 # Project setup
 
-The user keeps every project documented the same way, whichever coding agent or model is working on it. This skill
-reproduces that setup in a new repo, or brings an existing one up to date. The goal is that any future session, in
+This skill gives every project the same documentation setup, whichever coding agent or model is working on it. It
+creates that setup in a new repo, or brings an existing one up to date. The goal is that any future session, in
 any agent harness, opening only the project's instructions file, knows how the system works, what rules it must not
 break, and what to update after every change.
 
@@ -20,7 +20,7 @@ The pieces (create the ones that are missing, refresh the ones that exist):
 | Changelog, one `## Phase N — Title` per change, newest first | `CHANGES.md` | `references/docs-and-changes.md` |
 | Reference docs (api, architecture, data model, auth, …) + index | `docs/` | `references/docs-and-changes.md` |
 | System Flows: narrative end-to-end walkthroughs with diagrams | `docs/flows/` | `references/flows.md` |
-| The user's working-style preferences | the agent's memory, never the repo | `references/preferences.md` |
+| Working preferences the user accepts (optional) | the agent's memory, never the repo | `references/preferences.md` |
 | Context budget: what every session loads, and rules that keep agents from over-reading | AGENTS.md, ignore files | `references/agents-md.md` |
 
 Read each reference file when you reach that step, not all up front.
@@ -58,8 +58,8 @@ Read each reference file when you reach that step, not all up front.
    The spec is embedded in the generated `.excalidraw`, so the scratch file can be thrown away afterwards. Then
    look at the output (see "Verify").
 
-6. **Preferences** — follow `references/preferences.md`: save the user's standing preferences where this agent
-   keeps memory across sessions. Skip ones already saved.
+6. **Preferences** — follow `references/preferences.md`: offer the optional working preferences that aren't saved
+   yet, and save only the ones the user accepts, where this agent keeps memory across sessions.
 
 7. **Verify.**
    - Re-check every `file:line` reference and every factual claim you are unsure of against the source (grep the
@@ -77,8 +77,8 @@ Read each reference file when you reach that step, not all up front.
      before you change anything as well, so you can report the before and after numbers.
 
 8. **Report.** Summarise what was created/changed, give the context report's per-session total (before → after on
-   a refresh), list the discrepancies found in the code, and stop. Do not
-   commit unless the user asks for that commit (see the preferences).
+   a refresh), list the discrepancies found in the code, and stop. Do not commit unless the user asks
+   for that commit.
 
 ## Things this skill does not do
 

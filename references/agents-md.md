@@ -101,8 +101,8 @@ End AGENTS.md with this list, keeping only items that apply and naming the proje
 9. Project-specific sync items (e.g. "keep both schema copies in sync", "regenerate API client").
 10. **Save to memory** — decisions and user feedback that the code and git history don't show, in the agent's
     persistent memory (never in the repo).
-11. **Commits** — only when explicitly asked for that commit; plain descriptive messages, no phase/plan labels,
-    no `Co-Authored-By` or other AI-attribution trailers.
+11. **Commits** — the project's commit rules: its existing convention plus any commit preferences the user accepted
+    (`references/preferences.md`). Leave this item out when there are none.
 
 12. **Keep the context lean** — AGENTS.md stays within budget (move detail to docs/), "Where to look" covers any
     new area, and CHANGES.md is archived when it passes ~300 lines (see `docs/changes/`).

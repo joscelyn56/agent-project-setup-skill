@@ -8,7 +8,8 @@ agent or model that can read files and run Python:
 - **CHANGES.md** — changelog, one `## Phase N — Title` entry per change, newest first
 - **docs/** — reference docs (architecture, API, auth, data model, deployment, …)
 - **docs/flows/** — System Flows: end-to-end walkthroughs, each as `.md` + styled `.html` + `.excalidraw` diagram
-- **Preferences** — standing working preferences saved in the agent's own memory
+- **Preferences** — optional working preferences (such as "commit only when asked"); the agent asks which you want
+  and saves those in its own memory
 - **Context management** — keeps what every session loads small and stops agents over-reading, to cut token use:
   a token budget for AGENTS.md, a "Where to look" map, quiet test commands, context rules, nested AGENTS.md for
   large repos, changelog archiving, and agent ignore files for large generated files
@@ -19,8 +20,8 @@ regenerate a flow without extra files.
 
 ## Install
 
-The skill uses the `SKILL.md` format (name and description in the frontmatter, instructions below). Run these from
-the root of this repo.
+The skill uses the `SKILL.md` format (name and description in the frontmatter, instructions below). Put
+the `project-setup` folder somewhere permanent, then run one of these from inside it.
 
 **Claude Code**
 
@@ -50,7 +51,7 @@ Then ask the agent to "set up this project" (in Claude Code you can also type `/
 | `references/agents-md.md` | AGENTS.md structure and checklist |
 | `references/docs-and-changes.md` | CHANGES.md and docs/ conventions |
 | `references/flows.md` | System Flows format and spec writing |
-| `references/preferences.md` | The standing preferences, and where each kind of agent saves them |
+| `references/preferences.md` | The optional preferences, and where each kind of agent saves them |
 | `scripts/flowkit.py` | Builds a flow's `.md`, `.html` and `.excalidraw` from a JSON spec (`--example`, `--extract`, `--index`) |
 | `scripts/flow.css` | Styling for the generated `.html` |
 | `scripts/excalidraw_to_svg.py` | Renders a diagram to SVG for a quick visual check |
