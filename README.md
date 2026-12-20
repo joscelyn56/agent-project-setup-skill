@@ -68,3 +68,7 @@ nested AGENTS.md files, CHANGES.md and the largest tracked files, then warns abo
 estimates (characters / 4), meant for comparing before and after.
 
 Requires Python 3 (standard library only).
+
+## License
+
+[MIT](LICENSE)
